@@ -20,7 +20,7 @@ $ErrorActionPreference = 'Stop'
 $KitRepo     = 'nickiminaj67/office-activation'
 $KitVersion  = 'v1.0.0'
 $KitZipName  = 'OfficeActivationKit-v1.0.0.zip'
-$KitZipSha256 = '514BB0C9B435F6C235670442456E743F1A83604AE247090A8A05FA8163A2C401'
+$KitZipSha256 = 'D888785CC46D99D5ACC7688CEB9E455B129668D95D3DA4B637288486CBFAE6CA'
 $KitUrl      = "https://github.com/$KitRepo/releases/download/$KitVersion/$KitZipName"
 $KitDest     = Join-Path $env:LOCALAPPDATA 'OfficeActivationKit'
 

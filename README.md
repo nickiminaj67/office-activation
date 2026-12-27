@@ -24,24 +24,38 @@ O `install.ps1` baixa o release zip do kit, confere o **SHA-256 fixado** do arqu
 
 ### Opcao 2 - winget (pacote portable)
 
+Pacote: `Nickiminaj67.OfficeActivationKit` (ainda **nao** submetido ao repositorio comunitario
+`microsoft/winget-pkgs`). Os manifests ja estao prontos em `winget\`
+(`Nickiminaj67.OfficeActivationKit.yaml`, `.installer.yaml`, `.locale.pt-BR.yaml`) e passam em
+`winget validate --manifest winget`.
+
+- Depois de publicado no `winget-pkgs`:
+
 ```powershell
-winget install --manifest .\winget          # a partir de um clone local
-winget install Nickiminaj67.OfficeActivationKit   # depois de publicado no winget-pkgs
+winget install Nickiminaj67.OfficeActivationKit
+```
+
+- A partir destes manifests locais (precisa habilitar uma vez, como administrador):
+
+```powershell
+winget settings --enable LocalManifestFiles
+winget install --manifest .\winget
 ```
 
 O pacote e um `zip` com `NestedInstallerType: portable` apontando para `oak-launcher.exe`
-(launcher de 15 KB, compilado de `launcher\oak_launcher.c`, que abre o `Activate.cmd` ao lado).
-O winget extrai o kit para `%LOCALAPPDATA%\Microsoft\WinGet\Packages\...`, cria o alias
-`office-activation.exe` em `%LOCALAPPDATA%\Microsoft\WinGet\Links` e adiciona aos PATH.
-Depois de instalar, rode:
+(launcher de 15.872 bytes, x64, compilado de `launcher\oak_launcher.c`, que abre o
+`Activate.cmd` ao lado). O winget extrai o kit para
+`%LOCALAPPDATA%\Microsoft\WinGet\Packages\...`, cria o alias `office-activation.exe` em
+`%LOCALAPPDATA%\Microsoft\WinGet\Links` (que ja esta no PATH do usuario). Depois de instalar:
 
 ```powershell
 office-activation        # abre o menu (Activate.cmd)
 winget uninstall Nickiminaj67.OfficeActivationKit
 ```
 
-Os manifests ficam em `winget\` (`Nickiminaj67.OfficeActivationKit.yaml`, `.installer.yaml`,
-`.locale.pt-BR.yaml`) e passam em `winget validate --manifest winget`.
+Para submeter ao `winget-pkgs`: fork de `microsoft/winget-pkgs`, copiar os 3 YAMLs para
+`manifests/n/Nickiminaj67/OfficeActivationKit/1.0.0/` e abrir o PR (o pipeline `winget validate`
+do repo roda o mesmo validador usado aqui).
 
 ### Opcao 3 - git clone
 
@@ -174,8 +188,12 @@ do `:getlist:` do MAS); monta o comando `OfficeClickToRun.exe ... productstoadd=
 - `oak-launcher.exe` (x64, 15.872 bytes): compilado com mingw-w64 e testado abrindo um `Activate.cmd`
   em pasta com espacos no nome.
 - `winget validate --manifest winget` -> `Manifest validation succeeded.`
-- Release `v1.0.0`: zip `OfficeActivationKit-v1.0.0.zip` (36512 bytes, SHA-256
-  `514BB0C9B435F6C235670442456E743F1A83604AE247090A8A05FA8163A2C401`) com `Activate.cmd`, `README.md`,
+- One-liner real (`irm <raw>/install.ps1 | iex`): baixou o asset do release v1.0.0, conferiu o
+  SHA-256 e extraiu em `%LOCALAPPDATA%\OfficeActivationKit`.
+- `winget install --manifest .\winget` nao foi executado no host (exige
+  `winget settings --enable LocalManifestFiles`, que precisa de administrador).
+- Release `v1.0.0`: zip `OfficeActivationKit-v1.0.0.zip` (36792 bytes, SHA-256
+  `D888785CC46D99D5ACC7688CEB9E455B129668D95D3DA4B637288486CBFAE6CA`) com `Activate.cmd`, `README.md`,
   `oak-launcher.exe` e `scripts\`.
 
 ## Ainda nao testado em maquina real

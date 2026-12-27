@@ -5,7 +5,7 @@ InstallerType: zip
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/nickiminaj67/office-activation/releases/download/v1.0.0/OfficeActivationKit-v1.0.0.zip
-    InstallerSha256: 514BB0C9B435F6C235670442456E743F1A83604AE247090A8A05FA8163A2C401
+    InstallerSha256: D888785CC46D99D5ACC7688CEB9E455B129668D95D3DA4B637288486CBFAE6CA
     NestedInstallerType: portable
     NestedInstallerFiles:
       - RelativeFilePath: oak-launcher.exe
