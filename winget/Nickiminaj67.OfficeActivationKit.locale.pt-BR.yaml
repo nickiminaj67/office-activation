@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: Nickiminaj67.OfficeActivationKit
+PackageVersion: 1.0.0
+PackageLocale: pt-BR
+Publisher: Nickiminaj67
+PublisherUrl: https://github.com/nickiminaj67
+PackageName: Office Activation Kit
+PackageUrl: https://github.com/nickiminaj67/office-activation
+License: Proprietary
+LicenseUrl: https://github.com/nickiminaj67/office-activation
+ShortDescription: Instala o Office Home 2024 (Click-to-Run) e ativa com Ohook via menu interativo.
+Description: Kit proprio (cmd + PowerShell) para Windows 10/11 que instala o Microsoft Office Home 2024 Click-to-Run pelo Office Deployment Tool oficial e aplica a ativacao Ohook (hook sppc.dll + chave do produto). Menu interativo estilo MAS, com auto-elevacao UAC, suporte a Office x86 e x64 e diagnostico integrado.
+Moniker: office-activation
+Tags:
+- office
+- activation
+- ohook
+- office-2024
+- click-to-run
+- odt
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
+
+
+
+
+
+
+

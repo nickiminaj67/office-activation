@@ -11,7 +11,39 @@ Implementacao propria derivada da auditoria do **MAS AIO 3.8** oficial
   (`download.microsoft.com` / `officecdn.microsoft.com`).
 - Payloads do Ohook vendorizados, com SHA-256 fixado nos scripts.
 
-## Inicio rapido
+## Instalacao rapida (sem clonar o repo)
+
+### Opcao 1 - One-liner PowerShell (`irm ... | iex`)
+
+```powershell
+irm https://raw.githubusercontent.com/nickiminaj67/office-activation/main/install.ps1 | iex
+```
+
+O `install.ps1` baixa o release zip do kit, confere o **SHA-256 fixado** do arquivo, extrai em
+`%LOCALAPPDATA%\OfficeActivationKit` e abre o `Activate.cmd`. Nao precisa de admin nessa etapa.
+
+### Opcao 2 - winget (pacote portable)
+
+```powershell
+winget install --manifest .\winget          # a partir de um clone local
+winget install Nickiminaj67.OfficeActivationKit   # depois de publicado no winget-pkgs
+```
+
+O pacote e um `zip` com `NestedInstallerType: portable` apontando para `oak-launcher.exe`
+(launcher de 15 KB, compilado de `launcher\oak_launcher.c`, que abre o `Activate.cmd` ao lado).
+O winget extrai o kit para `%LOCALAPPDATA%\Microsoft\WinGet\Packages\...`, cria o alias
+`office-activation.exe` em `%LOCALAPPDATA%\Microsoft\WinGet\Links` e adiciona aos PATH.
+Depois de instalar, rode:
+
+```powershell
+office-activation        # abre o menu (Activate.cmd)
+winget uninstall Nickiminaj67.OfficeActivationKit
+```
+
+Os manifests ficam em `winget\` (`Nickiminaj67.OfficeActivationKit.yaml`, `.installer.yaml`,
+`.locale.pt-BR.yaml`) e passam em `winget validate --manifest winget`.
+
+### Opcao 3 - git clone
 
 ```bat
 git clone https://github.com/nickiminaj67/office-activation.git
@@ -48,6 +80,9 @@ Menu:
 | Arquivo | Funcao |
 |---|---|
 | `Activate.cmd` | Menu interativo + atalhos por argumento + auto-elevacao UAC. |
+| `install.ps1` | Bootstrap do one-liner `irm \| iex`: baixa o release zip (SHA-256 fixado), extrai e abre o menu. |
+| `launcher/oak_launcher.c` | Fonte do `oak-launcher.exe` (portable nested installer do winget) que abre o `Activate.cmd`. |
+| `winget/*.yaml` | Manifest winget (multi-file) do pacote `Nickiminaj67.OfficeActivationKit`. |
 | `scripts/Install-Office.ps1` | Instala o Office C2R do zero via ODT. Default: `Home2024Retail`, `pt-BR`, `x64` em Windows 64-bit (`x86` em 32-bit), excluindo Groove/OneNote/OneDrive/Teams. `-DryRun`, `-OdtExe`, `-Architecture`, `-Edition`, `-Language`. |
 | `scripts/Set-OfficeEdition.ps1` | Troca a edicao do Office instalado (non-interativo). Default: `Home2024Retail`. `-ListAvailable`, `-DryRun`, `-AddOnly`, `-Languages`. |
 | `scripts/Install-OfficeHook.ps1` | Ativa o Office via Ohook: licenca (se faltar), chave do produto, hook `sppc.dll` + symlink `sppcs.dll`. `-Products`, `-Force`, `-SkipLicense`. |
@@ -134,6 +169,14 @@ do `:getlist:` do MAS); monta o comando `OfficeClickToRun.exe ... productstoadd=
   136-139, 216-219 e 2564-2567/3076-3079; `MapFileAndCheckSum` valida header == checksum.
 - `Install-Office -DryRun`: resolveu a URL atual do ODT e gerou o `configuration.xml`.
 - `Activate.cmd /Help`, `/Status` e render do menu testados.
+- `install.ps1`: extracao + verificacao SHA-256 (zip local via `OAK_LOCAL_ZIP=<zip>` / `OAK_NO_LAUNCH=1`) e
+  rejeicao de hash invalido testadas no host.
+- `oak-launcher.exe` (x64, 15.872 bytes): compilado com mingw-w64 e testado abrindo um `Activate.cmd`
+  em pasta com espacos no nome.
+- `winget validate --manifest winget` -> `Manifest validation succeeded.`
+- Release `v1.0.0`: zip `OfficeActivationKit-v1.0.0.zip` (36512 bytes, SHA-256
+  `514BB0C9B435F6C235670442456E743F1A83604AE247090A8A05FA8163A2C401`) com `Activate.cmd`, `README.md`,
+  `oak-launcher.exe` e `scripts\`.
 
 ## Ainda nao testado em maquina real
 

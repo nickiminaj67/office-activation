@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: Nickiminaj67.OfficeActivationKit
+PackageVersion: 1.0.0
+InstallerType: zip
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/nickiminaj67/office-activation/releases/download/v1.0.0/OfficeActivationKit-v1.0.0.zip
+    InstallerSha256: 514BB0C9B435F6C235670442456E743F1A83604AE247090A8A05FA8163A2C401
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: oak-launcher.exe
+        PortableCommandAlias: office-activation
+ManifestType: installer
+ManifestVersion: 1.6.0
+
